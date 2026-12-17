@@ -1,57 +1,45 @@
 # Security Log Analyzer
 
-A beginner-friendly Python cybersecurity project that analyzes authentication logs, detects repeated failed login attempts, and flags possible brute-force attacks.
+This is a beginner Python cybersecurity project. I created it to understand how login logs can be checked for repeated failed login attempts.
 
-## Features
+## What the program does
 
-- Parses structured authentication logs
-- Counts successful and failed logins by IP address
-- Detects repeated failures inside a configurable time window
-- Assigns `LOW`, `MEDIUM`, or `HIGH` risk levels
-- Exports findings to a CSV report
-- Includes automated unit tests and sample data
+- Reads login records from a text file
+- Counts successful and failed logins for each IP address
+- Marks an IP as suspicious when it has three or more failed logins
+- Saves the result in a CSV file
 
-## Log format
-
-Each line uses the following pipe-separated format:
+## Project files
 
 ```text
-2026-12-17T09:00:01 | 192.168.1.10 | LOGIN_FAILED | admin
+src/log_analyzer.py          Main Python program
+sample_data/auth.log         Sample login data
+reports/security_report.csv  Output report
+tests/test_log_analyzer.py   Basic test cases
 ```
 
-## Run the analyzer
+## How to run
 
-Python 3.10 or later is recommended. No third-party packages are required.
+Python 3 is required. This project does not need any extra packages.
 
 ```bash
-python src/log_analyzer.py sample_data/auth.log --output reports/security_report.csv
+python src/log_analyzer.py sample_data/auth.log
 ```
 
-Change the detection threshold or time window:
+The report will be created inside the `reports` folder.
 
-```bash
-python src/log_analyzer.py sample_data/auth.log --threshold 3 --window-minutes 5
-```
-
-## Run tests
+## Run the tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Detection logic
+## What I learned
 
-An IP address is flagged when it reaches the failure threshold within the configured time window. Risk is classified as:
+- Reading a text file using Python
+- Using dictionaries and loops
+- Counting failed login attempts
+- Writing results into a CSV file
+- Writing basic unit tests
 
-- `LOW`: below the brute-force threshold
-- `MEDIUM`: reaches the threshold
-- `HIGH`: reaches twice the threshold or has failures against multiple usernames
-
-## Skills demonstrated
-
-Python, log analysis, authentication security, brute-force detection, CSV reporting, command-line interfaces, error handling, and unit testing.
-
-## Ethical use
-
-This project is intended only for defensive cybersecurity learning and authorized log analysis.
-
+This project is only for learning and defensive security practice.
